@@ -1,0 +1,10 @@
+# 备份件：本地回退用，不进仓库
+*.bak-*
+
+# 验证产物
+.verify/*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+node_modules/

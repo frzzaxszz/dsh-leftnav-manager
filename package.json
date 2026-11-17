@@ -1,0 +1,35 @@
+{
+  "name": "dsh-leftnav-manager",
+  "version": "0.2.0",
+  "description": "Customize the DSH left sidebar navigation: show/hide entries, reorder them, and pin a live \"进行中\" group of running sessions. 自定义左侧导航区：显隐、排序，并在「导航管理」下方新增「进行中」分组。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

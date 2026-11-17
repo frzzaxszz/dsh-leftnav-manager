@@ -1,0 +1,8 @@
+# dsh-leftnav-manager bundle patch
+#
+# Mounts the plugin as one row. The Node half is intentionally inert; all the
+# work happens in the browser half (DOM-only, no slot API), so a DSH change to
+# the sidebar's React tree never breaks the plugin's host side.
+- insert:
+    - id: leftnav-manager
+      name: 'dsh-leftnav-manager'
