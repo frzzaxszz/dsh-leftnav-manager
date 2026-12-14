@@ -1,7 +1,7 @@
 {
   "name": "dsh-leftnav-manager",
-  "version": "0.2.0",
-  "description": "Customize the DSH left sidebar navigation: show/hide entries, reorder them, and pin a live \"进行中\" group of running sessions. 自定义左侧导航区：显隐、排序，并在「导航管理」下方新增「进行中」分组。",
+  "version": "0.5.0",
+  "description": "Customize the DSH left sidebar navigation: show/hide entries, reorder them (drag or arrows), and pin a live \"进行中\" group of running sessions with per-session pin/dismiss. 自定义左侧导航区：显隐、排序，并在「导航管理」下方新增「进行中」分组。0.3.0 起配置改用稳定键，旧 v2 配置自动迁移。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
