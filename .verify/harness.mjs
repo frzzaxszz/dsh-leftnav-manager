@@ -248,6 +248,15 @@ const notificationRow = notificationEntryParts.row;
 
 panelList.appendChild(panelEntry);
 panelList.appendChild(notificationEntry);
+
+// The "更多" trigger, mounted INSIDE the panel list (which is what produced the
+// duplicate row). It must be claimed as the trigger, never as a sortable entry.
+const moreAnchor = new El('button');
+moreAnchor.className = 'wtg9ga_moreAnchor';
+moreAnchor.setAttribute('aria-label', '更多');
+moreAnchor.textContent = '更多';
+panelList.appendChild(moreAnchor);
+
 parentWrap.appendChild(panelList);
 sidebarRoot.appendChild(parentWrap);
 
@@ -610,6 +619,33 @@ log('\n--- current generation markup (wrapper <div.panelEntry>) ---');
 	const m = /已接管\s*(\d+)\s*项/.exec(panelText);
 	check('claims at least one entry', !!m && Number(m[1]) >= 1, m ? m[0] : '(no match)');
 	check('does not report 0 entries', !m || Number(m[1]) !== 0, m ? m[0] : '(no match)');
+	// The "更多" trigger lives inside the panel list. It must be claimed once —
+	// as the trigger — and never also appear as a sortable main-list row.
+	const panelFirstRow = panelEl ? panelEl.querySelectorAll('[class*="lnm-row"]')[0] : null;
+	const managed = /已接管\s*(\d+)\s*项/.exec(panelText);
+	check('更多 trigger not duplicated in the main list', !!managed && Number(managed[1]) === 2, managed ? managed[0] : '(no match)');
+	check(
+		'更多 trigger listed exactly once overall',
+		(panelText.match(/更多/g) || []).length === 2,
+		String((panelText.match(/更多/g) || []).length)
+	);
+	check('dedicated 「更多」 section still present', panelText.indexOf('区域') !== -1);
+
+	// Drag handle: the grip is the only draggable surface, so a click on the row
+	// (or on ×) can never be mistaken for a drag.
+	const gripEl = panelFirstRow ? panelFirstRow.querySelectorAll('[class*="lnm-grip"]')[0] : null;
+	check('row exposes a drag grip', !!gripEl);
+	check(
+		'grip is the draggable element',
+		!!gripEl && gripEl.getAttribute('draggable') === 'true',
+		gripEl && gripEl.getAttribute('draggable')
+	);
+	check(
+		'row itself is not draggable',
+		!!panelFirstRow && panelFirstRow.getAttribute('draggable') === null,
+		panelFirstRow && panelFirstRow.getAttribute('draggable')
+	);
+
 	// The self-check line must prove the status table resolved, not just that
 	// *something* rendered.
 	check(
